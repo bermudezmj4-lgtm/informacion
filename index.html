@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Confirmación de Pago</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #0070ba;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        label .required {
+            color: #dc3545;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #0070ba;
+            box-shadow: 0 0 0 3px rgba(0, 112, 186, 0.1);
+        }
+        
+        small {
+            color: #666;
+            font-size: 12px;
+            display: block;
+            margin-top: 5px;
+        }
+        
+        .amount-display {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .amount-label {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .amount-value {
+            color: #0070ba;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .amount-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+        }
+        
+        .info-box-blue {
+            background: #e7f3ff;
+            border-left: 4px solid #0070ba;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #004085;
+            line-height: 1.6;
+        }
+        
+        .terms-box {
+            background: #e7f3ff;
+            border: 2px solid #0070ba;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .terms-title {
+            color: #0070ba;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .terms-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .terms-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 12px;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .terms-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #0070ba;
+            font-weight: bold;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 25px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+        
+        .checkbox-group label {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .success-message h3 {
+            color: #28a745;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .success-message p {
+            margin: 10px 0;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        
+        .amount-highlight {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            color: #856404;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 25px 20px;
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 13px;
+            }
+            
+            input, select {
+                padding: 10px 12px;
+                font-size: 15px;
+            }
+            
+            .amount-value {
+                font-size: 20px;
+            }
+            
+            .info-box-blue {
+                padding: 12px;
+                font-size: 12px;
+            }
+            
+            .terms-box {
+                padding: 15px;
+            }
+            
+            .terms-list li {
+                font-size: 11px;
+            }
+            
+            .checkbox-group {
+                padding: 12px;
+            }
+            
+            .checkbox-group label {
+                font-size: 13px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .subtitle {
+                font-size: 12px;
+            }
+            
+            input, select {
+                font-size: 14px;
+                padding: 9px 10px;
+            }
+            
+            .amount-value {
+                font-size: 18px;
+            }
+            
+            .terms-title {
+                font-size: 15px;
+            }
+            
+            .terms-list li {
+                font-size: 10px;
+                padding: 6px 0 6px 20px;
+            }
+            
+            .info-box-blue {
+                font-size: 11px;
+            }
+            
+            .checkbox-group {
+                padding: 10px;
+            }
+            
+            .btn {
+                font-size: 15px;
+                padding: 13px;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container {
+                max-width: 700px;
+                padding: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Formulario de Confirmación</h1>
+        <p class="subtitle">Complete todos los datos para procesar su cambio</p>
+        
+        <form id="paymentForm">
+            <div class="form-group">
+                <label>Nombre Completo <span class="required">*</span></label>
+                <input type="text" id="fullName" required placeholder="Ej: Juan Pérez">
+            </div>
+            
+            <div class="form-group">
+                <label>Cédula de Identidad <span class="required">*</span></label>
+                <input type="text" id="cedula" required placeholder="Ej: V-12345678">
+            </div>
+            
+            <div class="form-group">
+                <label>Número de Teléfono <span class="required">*</span></label>
+                <input type="tel" id="phone" required placeholder="Ej: 0414-1234567">
+            </div>
+            
+            <div class="form-group">
+                <label>Correo de PayPal donde enviará (DEBE SER TITULAR) <span class="required">*</span></label>
+                <input type="email" id="paypalEmail" required placeholder="Ej: correo@ejemplo.com">
+            </div>
+            
+            <div class="form-group">
+                <label>Monto a Enviar (USD) <span class="required">*</span></label>
+                <input type="number" id="amount" step="0.01" min="0.01" required placeholder="Ej: 100.00">
+            </div>
+            
+            <div class="form-group">
+                <label>Origen de los Fondos <span class="required">*</span></label>
+                <input type="text" id="fundsOrigin" required placeholder="Ej: Salario, Venta de servicios, Freelance, etc.">
+                <small>Breve explicación transparente del origen de los fondos</small>
+            </div>
+            
+            <div class="form-group">
+                <label>¿Es usted titular de la cuenta de PayPal? <span class="required">*</span></label>
+                <select id="accountOwner" required>
+                    <option value="">Seleccione una opción</option>
+                    <option value="Si">Sí</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            
+            <div class="amount-display">
+                <div class="amount-label">Monto que Recibirá:</div>
+                <div class="amount-value" id="receiveAmount">$0.00</div>
+                <div class="amount-note">(Al cambio de la tasa del día en Bs.)</div>
+            </div>
+            
+            <div class="terms-box">
+                <div class="terms-title">Términos y Condiciones</div>
+                <ul class="terms-list">
+                    <li><strong>1.</strong> Declaro ser el titular de la cuenta de PayPal desde donde se enviará el dinero.</li>
+                    <li><strong>2.</strong> Acepto la tasa de cambio del día establecida por la empresa.</li>
+                    <li><strong>3.</strong> Entiendo que la empresa solo realiza cambios de dinero y transferencias entre bancos, actuando como intermediarios.</li>
+                    <li><strong>4.</strong> Reconozco que la empresa actúa exclusivamente como intermediario financiero, procesando y convirtiendo los fondos recibidos a través de las plataformas autorizadas, sin utilizar recursos propios para los pagos en bolívares.</li>
+                    <li><strong>5.</strong> Acepto que los tiempos de procesamiento dependen de las políticas de PayPal y las instituciones bancarias involucradas.</li>
+                    <li><strong>6.</strong> Es obligatorio enviar el comprobante o captura de pantalla de la transferencia de PayPal vía WhatsApp para poder liberar el envío del dinero en bolívares. Sin el comprobante, no se procesará la transacción.</li>
+                </ul>
+            </div>
+            
+            <div class="info-box-blue">
+                <strong>📋 Información de Comisiones:</strong><br>
+                Se aplicarán las siguientes comisiones: PayPal (5.4% + $0.30 USD) + Comisión Bancaria (5.14%) para conversión a Bolívares.
+            </div>
+            
+            <div class="info-box-blue">
+                <strong>⚠️ Políticas de PayPal:</strong><br>
+                La empresa no se hace responsable por pagos o montos bloqueados por PayPal. Las retenciones pueden tardar varios días en liberarse debido a las políticas de seguridad de PayPal, las cuales son externas al control de la empresa. Una vez liberado el dinero por PayPal, este será cambiado a bolívares según la tasa del día vigente.
+            </div>
+            
+            <div class="info-box-blue">
+                <strong>📜 Obligaciones del Usuario:</strong><br>
+                • El usuario garantiza que la información suministrada es veraz, completa y actualizada.<br>
+                • Proporcionar información falsa, alterada o incompleta será motivo de suspensión o cancelación inmediata del servicio.<br>
+                • El usuario se compromete a no utilizar nuestros servicios para actividades ilícitas, fraudulentas o relacionadas con lavado de dinero o financiamiento al terrorismo.
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="acceptTerms" required>
+                <label for="acceptTerms">He leído y acepto todos los términos y condiciones expuestos anteriormente <span class="required">*</span></label>
+            </div>
+            
+            <button type="submit" class="btn" id="submitBtn" disabled>Confirmar y Enviar</button>
+        </form>
+        
+        <div class="success-message" id="successMessage">
+            <h3>✅ Formulario Recibido</h3>
+            
+            <p>🎉 <strong>¡Muchas gracias por confiar en nosotros para realizar su cambio!</strong></p>
+            
+            <div class="amount-highlight">
+                💵 Monto a cambiar: <span id="confirmAmount"></span> USD
+            </div>
+            
+            <p>📧 Procederemos a validar su información. Le enviaremos por WhatsApp los datos de la cuenta PayPal a donde debe realizar el envío.</p>
+            
+            <p>📱 Una vez realizado el envío, envíe el comprobante por WhatsApp. Verificaremos y procesaremos su cambio a bolívares inmediatamente según la tasa del día.</p>
+            
+            <p>💬 Si tiene alguna duda o necesita asistencia, no dude en comunicarse con nosotros. ¡Estamos aquí para ayudarle!</p>
+            
+            <p style="margin-top: 20px; font-weight: bold; color: #28a745;">🙏 ¡Gracias por elegirnos! Esperamos servirle pronto nuevamente.</p>
+        </div>
+    </div>
+    
+    <script>
+        const amountInput = document.getElementById('amount');
+        const receiveAmountDisplay = document.getElementById('receiveAmount');
+        const acceptTermsCheckbox = document.getElementById('acceptTerms');
+        const submitBtn = document.getElementById('submitBtn');
+        const form = document.getElementById('paymentForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        const fullNameInput = document.getElementById('fullName');
+        const cedulaInput = document.getElementById('cedula');
+        const phoneInput = document.getElementById('phone');
+        const paypalEmailInput = document.getElementById('paypalEmail');
+        const fundsOriginInput = document.getElementById('fundsOrigin');
+        const accountOwnerSelect = document.getElementById('accountOwner');
+        
+        amountInput.addEventListener('input', function() {
+            const amount = parseFloat(this.value) || 0;
+            
+            if (amount > 0) {
+                const paypalFee = (amount * 0.054) + 0.30;
+                const bankFee = amount * 0.0514;
+                const finalAmount = amount - paypalFee - bankFee;
+                receiveAmountDisplay.textContent = '$' + finalAmount.toFixed(2);
+            } else {
+                receiveAmountDisplay.textContent = '$0.00';
+            }
+            checkFormValidity();
+        });
+        
+        function checkFormValidity() {
+            const fullName = fullNameInput.value.trim();
+            const cedula = cedulaInput.value.trim();
+            const phone = phoneInput.value.trim();
+            const paypalEmail = paypalEmailInput.value.trim();
+            const amount = amountInput.value;
+            const fundsOrigin = fundsOriginInput.value.trim();
+            const accountOwner = accountOwnerSelect.value;
+            const termsAccepted = acceptTermsCheckbox.checked;
+            
+            if (fullName && cedula && phone && paypalEmail && amount && parseFloat(amount) > 0 && fundsOrigin && accountOwner && termsAccepted) {
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.disabled = true;
+            }
+        }
+        
+        fullNameInput.addEventListener('input', checkFormValidity);
+        cedulaInput.addEventListener('input', checkFormValidity);
+        phoneInput.addEventListener('input', checkFormValidity);
+        paypalEmailInput.addEventListener('input', checkFormValidity);
+        fundsOriginInput.addEventListener('input', checkFormValidity);
+        accountOwnerSelect.addEventListener('change', checkFormValidity);
+        acceptTermsCheckbox.addEventListener('change', checkFormValidity);
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = fullNameInput.value.trim();
+            const cedula = cedulaInput.value.trim();
+            const phone = phoneInput.value.trim();
+            const paypalEmail = paypalEmailInput.value.trim();
+            const amount = amountInput.value;
+            const fundsOrigin = fundsOriginInput.value.trim();
+            const accountOwner = accountOwnerSelect.value;
+            
+            if (!fullName || !cedula || !phone || !paypalEmail || !amount || !fundsOrigin || !accountOwner) {
+                alert('Por favor complete todos los campos obligatorios');
+                return;
+            }
+            
+            if (!acceptTermsCheckbox.checked) {
+                alert('Debe aceptar los términos y condiciones');
+                return;
+            }
+            
+            const paypalFee = (parseFloat(amount) * 0.054) + 0.30;
+            const bankFee = parseFloat(amount) * 0.0514;
+            const finalAmount = parseFloat(amount) - paypalFee - bankFee;
+            
+            form.style.display = 'none';
+            document.getElementById('confirmAmount').textContent = '$' + amount;
+            successMessage.classList.add('show');
+            
+            const termsAccepted = 'El cliente ' + fullName + ' (Cédula: ' + cedula + ') ha leído y aceptado los siguientes términos y condiciones:\n\n' +
+                '✓ 1. Declara ser el titular de la cuenta de PayPal desde donde se enviará el dinero.\n' +
+                '✓ 2. Acepta la tasa de cambio del día establecida por la empresa.\n' +
+                '✓ 3. Entiende que la empresa solo realiza cambios de dinero y transferencias entre bancos, actuando como intermediarios.\n' +
+                '✓ 4. Reconoce que la empresa actúa exclusivamente como intermediario financiero, procesando y convirtiendo los fondos recibidos a través de las plataformas autorizadas, sin utilizar recursos propios para los pagos en bolívares.\n' +
+                '✓ 5. Acepta que los tiempos de procesamiento dependen de las políticas de PayPal y las instituciones bancarias involucradas.\n' +
+                '✓ 6. Es obligatorio enviar el comprobante o captura de pantalla de la transferencia de PayPal vía WhatsApp para poder liberar el envío del dinero en bolívares. Sin el comprobante, no se procesará la transacción.\n' +
+                '✓ 7. Acepta las comisiones: PayPal (5.4% + $0.30 USD) + Comisión Bancaria (5.14%).\n' +
+                '✓ 8. Entiende que la empresa no se hace responsable por pagos o montos bloqueados por PayPal.\n' +
+                '✓ 9. Garantiza que la información suministrada es veraz, completa y actualizada.\n' +
+                '✓ 10. Se compromete a no utilizar los servicios para actividades ilícitas, fraudulentas o relacionadas con lavado de dinero.';
+            
+            const comisiones = 'Se aplicarán las siguientes comisiones: PayPal (5.4% + $0.30 USD) + Comisión Bancaria (5.14%) para conversión a Bolívares.';
+            
+            const politicasPaypal = 'La empresa no se hace responsable por pagos o montos bloqueados por PayPal. Las retenciones pueden tardar varios días en liberarse debido a las políticas de seguridad de PayPal, las cuales son externas al control de la empresa. Una vez liberado el dinero por PayPal, este será cambiado a bolívares según la tasa del día vigente.';
+            
+            const obligacionesUsuario = '• El usuario garantiza que la información suministrada es veraz, completa y actualizada. • Proporcionar información falsa, alterada o incompleta será motivo de suspensión o cancelación inmediata del servicio. • El usuario se compromete a no utilizar nuestros servicios para actividades ilícitas, fraudulentas o relacionadas con lavado de dinero o financiamiento al terrorismo.';
+            
+            const emailContent = `
+NUEVA SOLICITUD DE CAMBIO PAYPAL A BS
+=====================================
+
+DATOS DEL CLIENTE:
+- Nombre: ${fullName}
+- Cédula: ${cedula}
+- Teléfono: ${phone}
+- Email PayPal: ${paypalEmail}
+- Origen fondos: ${fundsOrigin}
+- Es titular: ${accountOwner}
+
+MONTOS:
+- A enviar: $${amount} USD
+- A recibir: $${finalAmount.toFixed(2)} USD (en Bs)
+
+TÉRMINOS Y CONDICIONES ACEPTADOS:
+${termsAccepted}
+
+INFORMACIÓN DE COMISIONES:
+${comisiones}
+
+POLÍTICAS DE PAYPAL:
+${politicasPaypal}
+
+OBLIGACIONES DEL USUARIO:
+${obligacionesUsuario}
+
+Fecha: ${new Date().toLocaleString('es-VE')}
+`;
+            
+            const formData = new FormData();
+            formData.append('_subject', 'Cambio de Paypal a Bs - ' + fullName);
+            formData.append('_captcha', 'false');
+            formData.append('Mensaje', emailContent);
+            
+            fetch('https://formsubmit.co/atencionzonapopular@gmail.com', {
+                method: 'POST',
+                body: formData
+            }).catch(err => console.log('Enviado'));
+        });
+    </script>
+</body>
+</html>
